@@ -19,13 +19,13 @@ commands:
     description: Virtual memory paging, 1s updates
   - command: ps -M -o pid,%cpu,comm -r
     description: Threads sorted by CPU to spot hot single-thread bottlenecks
-  - command: top -l 999 -s 1 -o cpu
+  - command: top -l 5 -s 1 -o cpu
     description: Per-process CPU usage, 1s rolling view
-  - command: iostat -d -w 1
+  - command: iostat -d -w 1 -c 5
     description: Disk I/O per device, 1s updates (KB/t, tps, MB/s)
   - command: memory_pressure -Q
     description: Memory pressure summary (free, purgeable, compressed)
-  - command: netstat -w 1 -i
+  - command: netstat -w 1 -i 5
     description: Network device statistics for all interfaces, 1s updates
   - command: netstat -s -p tcp
     description: TCP health snapshot (retransmits, connection stats)
